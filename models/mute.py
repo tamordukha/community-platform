@@ -62,7 +62,7 @@ def get_mute(mute_id):
 def get_filter_mutes(
     user_id=None, is_active=None,
     muted_by_id=None, unmuted_by_id=None,
-    ascending=False, limit=50, offset=0
+    ascending=False, limit=50
     ):
     query = db.session.query(Mute)
 
@@ -78,10 +78,12 @@ def get_filter_mutes(
     if is_active is not None:
         query = query.filter_by(is_active=is_active)
 
-    mutes = query.offset(offset).limit(limit).all()
-
     if ascending:
-        return mutes.reverse()
+        query = query.order_by(Mute.id.asc())
+    else:
+        query = query.order_by(Mute.id.desc())
+
+    mutes = query.offset(0).limit(limit).all()
 
     return mutes
 

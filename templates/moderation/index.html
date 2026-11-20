@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Moderation page</title>
+</head>
+<body>
+
+    <div class="tabs">
+        <a href="/moderation?tab=reports" data-tab="reports" class="{{ 'active' if tab == 'reports' }}">Reports</a>
+        <a href="/moderation?tab=bans" data-tab="bans" class="{{ 'active' if tab == 'bans' }}">Bans</a>
+        <a href="/moderation?tab=mutes" data-tab="mutes" class="{{ 'active' if tab == 'mutes' }}">Mutes</a>
+    </div>
+
+    <div class="tab-content">
+        {% include "moderation/_" + tab + ".html" %}
+    </div>
+
+
+    {% block scripts %}
+        <script src="{{ url_for('static', filename='js/moderation.js') }}"></script>
+    {% endblock %}
+
+</body>
+</html>

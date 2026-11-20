@@ -1,0 +1,48 @@
+{% if data %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Muted by</th>
+                <th>Whom</th>
+                <th>Reason</th>
+                <th>Until</th>
+                <th>Status</th>
+                <th>Removed by</th>
+                <th>Removed at</th>
+                <th></th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            {% for mute in data %}
+                <tr>
+                    <td>{{mute.created_at}}</td>
+                    <td>{{mute.banned_by.tag}}</td>
+                    <td>{{mute.user.tag}}</td>
+                    <td>{{mute.reason}}</td>
+                    <td>{{mute.expires_at}}</td>
+                    <td>
+                        <span>{{ 'Muted' if mute.is_active else 'Revoked' }}</span>
+                    </td>
+                    <td>{{ mute.unmuted_by.tag if mute.unmuted_by else "None" }}</td>
+                    <td>{{ mute.unmuted_at if mute.unmuted_at else "None" }}</td>
+                    <td>
+                        <button type="submit">Unmute</button>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if has_more %}
+        <button type="button" class="load-more" 
+                data-offset="{{ offset + 50 }}" 
+                data-tab="{{ tab }}">
+            Показать ещё
+        </button>
+    {% endif%}
+
+{% else %}
+    <h1>it’s empty here</h1>
+{% endif %}
