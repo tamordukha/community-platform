@@ -1,8 +1,9 @@
 from flask import Flask, session, redirect, url_for
+from flask_wtf.csrf import CSRFProtect
 from flask_apscheduler import APScheduler
 from config import Config
 from database.db import db, init_db
-from flask_wtf.csrf import CSRFProtect
+from extensions import mail, oauth
 
 from models.mute import expire_mutes
 from models import *
@@ -10,9 +11,14 @@ from models import *
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+    
     init_db(app)
+    mail.init_app(app)
+    oauth.init_app(app)
+
     CSRFProtect(app)
     register_routes(app)
+    
     return app
 
 def register_routes(app):

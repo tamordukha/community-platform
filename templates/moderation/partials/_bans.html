@@ -1,0 +1,46 @@
+{% if data %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Banned by</th>
+                <th>Whom</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Removed by</th>
+                <th>Removed at</th>
+                <th></th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            {% for ban in data %}
+                <tr>
+                    <td>{{ban.created_at}}</td>
+                    <td>{{ban.banned_by.tag}}</td>
+                    <td>{{ban.user.tag}}</td>
+                    <td>{{ban.reason}}</td>
+                    <td>
+                        <span>{{ 'Banned' if ban.is_active else 'Revoked' }}</span>
+                    </td>
+                    <td>{{ ban.unbanned_by.tag if ban.unbanned_by else "None" }}</td>
+                    <td>{{ ban.unbanned_at if ban.unbanned_at else "None" }}</td>
+                    <td>
+                        <button type="submit">Unban</button>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if has_more %}
+        <button type="button" class="load-more" 
+                data-offset="{{ offset + 50 }}" 
+                data-tab="{{ tab }}">
+            Показать ещё
+        </button>
+    {% endif%}
+
+{% else %}
+    <h1>it’s empty here</h1>
+{% endif %}

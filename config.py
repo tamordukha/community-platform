@@ -50,3 +50,11 @@ class Config:
     # Rate Limiting
     RATELIMIT_DEFAULT = "200 per day, 50 per hour"
     RATELIMIT_STORAGE_URI = "memory://"  # Для продакшена: redis://
+
+    # Настйроки SMTP
+    MAIL_SERVER = 'smtp.gmail.com'
+    MAIL_PORT = 587
+    MAIL_USE_TLS = True
+    MAIL_USERNAME = 'tamerlan.ord2005@gmail.com'
+    MAIL_PASSWORD = 'password (wait a sec)'
+    MAIL_DEFAULT_SENDER = ('Community Platform', 'tamerlan.ord2005m@gmail.com')

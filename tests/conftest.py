@@ -44,9 +44,10 @@ def auth_client(app):
         "username": "username",
         "tag": "user_tag",
         "password": "Password1",
+        "email": "username@gmail.com"
     })
     client.post("/login", data={
-        "tag": "user_tag",
+        "login_input": "user_tag",
         "password": "Password1",
     })
     return client
@@ -60,10 +61,11 @@ def auth_foreign_client(app):
         "username": "username",
         "tag": "user_tag2",
         "password": "Password1",
+        "email": "username1@gmail.com"
     })
 
     client.post("/login", data={
-        "tag": "user_tag2",
+        "login_input": "user_tag2",
         "password": "Password1",
     })
     
@@ -78,14 +80,14 @@ def auth_mod_client(app):
         "username": "moder_username",
         "tag": "moder_tag",
         "password": "Password1",
+        "email": "moderator@gmail.com"
     })
 
     client.post("/login", data={
-        "tag": "moder_tag",
+        "login_input": "moder_tag",
         "password": "Password1",
     })
     
-    # Меняем роль напрямую в БД
     with app.app_context():
         user = db.session.query(User).filter_by(tag="moder_tag").first()
         user.role = "moderator"
@@ -93,7 +95,7 @@ def auth_mod_client(app):
         db.session.commit()
 
     client.get("/logout")
-    client.post("/login", data={"tag": "moder_tag", "password": "Password1"})
+    client.post("/login", data={"login_input": "moder_tag", "password": "Password1"})
 
     return client
 
@@ -106,14 +108,14 @@ def auth_admin_client(app):
         "username": "admin_username",
         "tag": "admin_tag",
         "password": "Password1",
+        "email": "admin1@gmail.com"
     })
 
     client.post("/login", data={
-        "tag": "admin_tag",
+        "login_input": "admin_tag",
         "password": "Password1",
     })
     
-    # Меняем роль напрямую в БД
     with app.app_context():
         user = db.session.query(User).filter_by(tag="admin_tag").first()
         user.role = "admin"
@@ -121,7 +123,7 @@ def auth_admin_client(app):
         db.session.commit()
 
     client.get("/logout")
-    client.post("/login", data={"tag": "admin_tag", "password": "Password1"})
+    client.post("/login", data={"login_input": "admin_tag", "password": "Password1"})
     
     return client
 

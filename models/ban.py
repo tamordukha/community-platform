@@ -53,7 +53,7 @@ def get_ban(ban_id):
 def get_filter_bans(
     user_id=None, is_active=None,
     banned_by_id=None, unbanned_by_id=None,
-    ascending=False, limit=50, offset=0
+    ascending=False, limit=50
     ):
     query = db.session.query(Ban)
 
@@ -69,10 +69,12 @@ def get_filter_bans(
     if is_active is not None:
         query = query.filter_by(is_active=is_active)
 
-    bans = query.offset(offset).limit(limit).all()
-
     if ascending:
-        return bans.reverse()
+        query = query.order_by(Ban.id.asc())
+    else:
+        query = query.order_by(Ban.id.desc())
+
+    bans = query.offset(0).limit(limit).all()
 
     return bans
 
