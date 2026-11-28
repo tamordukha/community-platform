@@ -2,7 +2,8 @@ import pytest
 import os
 import tempfile
 from app import create_app
-from database.db import db, init_db
+from database.db import db
+from unittest.mock import patch
 
 from models import *
 
@@ -126,6 +127,22 @@ def auth_admin_client(app):
     client.post("/login", data={"login_input": "admin_tag", "password": "Password1"})
     
     return client
+
+
+@pytest.fixture
+def google_callback(client):
+    def _callback(email="username@gmail.com", email_verified=True):
+        fake_token = {
+            "userinfo": {
+                "email": email,
+                "email_verified": email_verified
+            }
+        }
+        with patch("routes.auth.google.authorize_access_token", return_value=fake_token):
+            return client.get("/callback")
+            
+    return _callback
+
 
 
 # Posts
