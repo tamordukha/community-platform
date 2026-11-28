@@ -13,7 +13,6 @@ class User(db.Model):
     password = db.Column(db.String(255), nullable=False)
     email = db.Column(db.String(50), unique=True, nullable=False)
     role = db.Column(db.String(20), default="user", nullable=False)
-    is_banned = db.Column(db.Boolean, default=False, nullable=False)
     avatar = db.Column(db.String(255))
     banner = db.Column(db.String(255))
     bio = db.Column(db.String(150))
@@ -21,7 +20,7 @@ class User(db.Model):
     birthdate = db.Column(db.String(10))
     profile_track_url = db.Column(db.String(255))
     created_at = db.Column(db.DateTime, default=datetime.now(UTC))
-    reset_token = db.Column(db.String(255), nullable=True)
+    reset_token = db.Column(db.String(255))
 
 
 def register_user(username, tag, password, email):

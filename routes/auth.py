@@ -3,6 +3,7 @@ from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 from extensions import google
 from services.mail_service import send_reset_email
 from models.user import register_user, login_user, get_user_by_tag, get_user_by_email, update_password
+from models.ban import is_banned
 from utils.validators import is_valid_tag, is_valid_username, is_valid_password, is_valid_email
 from utils.helpers import generate_unique_tag
 
@@ -78,7 +79,7 @@ def login():
         if not user:
             return render_template("auth/login.html", error="Incorrect login or password", login_input=login_input)
 
-        elif user.is_banned:
+        elif is_banned(user.id):
             return render_template("auth/login.html", error="User is banned", login_input=login_input)
 
         session["user_id"] = user.id
@@ -116,7 +117,7 @@ def callback():
 
     if not user:
         return render_template("auth/register.html", error="No user found with this email address", email=email)
-    elif user.is_banned:
+    elif is_banned(user.id):
         return render_template("auth/login.html", error="User is banned", tag=user.tag, email=email)
 
     session["user_id"] = user.id
@@ -166,7 +167,7 @@ def reset_password(token):
 
     if request.method == "POST":
         password = request.form.get("password", "")
-        password_confirm = request.form.get("password-confirm", "")
+        password_confirm = request.form.get("password_confirm", "")
         user = get_user_by_email(email)
 
         if not is_valid_password(password):
